@@ -260,7 +260,7 @@ function aws_sso_login() {
 }
 
 ### Usage - aws_console patagonia
-functionm aws_console() {
+function aws_console() {
   MEMORY_OVERRIDE=1024 bin/aws/shell "$1"
 }
 
