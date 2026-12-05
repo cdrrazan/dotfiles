@@ -1,8 +1,16 @@
+#export NVM_DIR=~/.nvm
+#source $(brew --prefix nvm)/nvm.sh
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-  export ZSH=/home/cdrrazan/.oh-my-zsh
+  export ZSH=/Users/cdrrazan/.oh-my-zsh
+
+# Autocomplete - Place near the top of the file
+# source /Users/cdrrazan/.zsh_plugins/zsh-autocomplete
 
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-zsh is loaded.
@@ -51,8 +59,9 @@ ZSH_THEME="spaceship"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
-plugins=(zsh-autosuggestions)
+plugins=(git
+         zsh-autosuggestions
+)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -76,6 +85,8 @@ source $ZSH/oh-my-zsh.sh
 # ssh
 # export SSH_KEY_PATH="~/.ssh/rsa_id"
 
+export PATH=$(brew --prefix openvpn)/sbin:$PATH
+
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
 # users are encouraged to define aliases within the ZSH_CUSTOM folder.
@@ -85,46 +96,49 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+export RUBY_CFLAGS=-DUSE_FFI_CLOSURE_ALLOC
+export optflags="-Wno-error=implicit-function-declaration"
+
 # System Config
 # brightness
-alias 100="brightness 275"
+# alias 100="brightness 275"
 
 # volume
-alias uvolup='amixer -D pulse sset Master 5%+'
-alias dvoldw='amixer -D pulse sset Master 5%-'
+# alias uvolup='amixer -D pulse sset Master 5%+'
+# alias dvoldw='amixer -D pulse sset Master 5%-'
 
 # System Command Alias
-alias update="sudo apt-get -y update"
-alias upgrade="sudo apt-get upgrade"
-alias dist-y="sudo apt-get dist-upgrade"
-alias clean="sudo apt-get autoclean"
-alias remove="sudo apt-get autoremove"
-alias search="sudo apt-cache search"
-alias logout='pkill -u cdrrazan'
+#alias update="sudo apt-get -y update"
+#alias upgrade="sudo apt-get upgrade"
+#alias dist-y="sudo apt-get dist-upgrade"
+#alias clean="sudo apt-get autoclean"
+#alias remove="sudo apt-get autoremove"
+#alias search="sudo apt-cache search"
+#alias logout='pkill -u cdrrazan'
 alias hidden="ls -al"
 alias c="clear"
 alias up="cd .."
 alias home="cd ~"
 alias root="cd /"
 
-alias full-update="/home/cdrrazan/Documents/Codes/Script/update.sh"
-alias disk-mount="/home/cdrrazan/Documents/Codes/Script/disk.sh"
+# alias full-update="/home/cdrrazan/Documents/Codes/Script/update.sh"
+# alias disk-mount="/home/cdrrazan/Documents/Codes/Script/disk.sh"
 
 # Terminal Config
-export NVM_DIR="/home/cdrrazan/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+#export NVM_DIR="/home/cdrrazan/.nvm"
+#[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 # PROMPT="\$(~/.rvm/bin/rvm-prompt s i v g)%{$fg[yellow]%}[%*]"
 
 [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*
 
 # aliasme.
-source ~/.aliasme/aliasme.sh
+# source ~/.aliasme/aliasme.sh
 
 # fzf alias
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # colorLS
-alias lc='colorls --sd'
+# alias lc='colorls --sd'
 
 # initialize Z (https://github.com/rupa/z)
 . ~/.z.sh
@@ -140,17 +154,25 @@ if [[ $- == *i* ]] && command -v shellhistory-location &>/dev/null; then
 fi
 
 # spaceship zsh theme
-source "/home/cdrrazan/.oh-my-zsh/custom/themes/spaceship.zsh-theme"
+source "/Users/cdrrazan/.oh-my-zsh/custom/themes/spaceship.zsh-theme"
+
+# Tweaks for `zsh-completions`
+if type brew &>/dev/null; then
+  FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
+
+  autoload -Uz compinit
+  compinit
+fi
 
 # theFUCK
-eval $(thefuck --alias fuck)
+# eval $(thefuck --alias fuck)
 
 ### Bashhub.com Installation
 #if [ -f ~/.bashhub/bashhub.zsh ]; then
 #    source ~/.bashhub/bashhub.zsh
 #fi
 
-source ~/.commacd.sh
+#source ~/.commacd.sh
 
 #source ~/.enhancd/init.sh
 
@@ -192,9 +214,9 @@ plugins=( ... git-extra-commands )
 # source /home/cdrrazan/.oh-my-git/prompt.sh
 
 # Apps
-alias viber='/opt/viber/Viber'
+# alias viber='/opt/viber/Viber'
 # alias atom='atom.commands.dispatch(atom.views.getView(atom.workspace), 'window:toggle-full-screen')'
-alias retro="~/Downloads/Programs/Misc/Cool-Retro-Term-1.1.1-x86_64.AppImage & disown"
+# alias retro="~/Downloads/Programs/Misc/Cool-Retro-Term-1.1.1-x86_64.AppImage & disown"
 
 # Custom Command
 # make dir and cd into it.
@@ -206,11 +228,11 @@ function md() {
 #alias keep="zsh .~/.gkeep/Keep"
 #alias joplin="./.joplin.sh"
 #alias slacky="slackadaisical"
-alias trello="/opt/trello/Trello & disown"
+#alias trello="/opt/trello/Trello & disown"
 
 # Web App Development
 # Jetbrains RubyMine
-alias mine="~/.local/bin/rubymine"
+# alias mine="~/.local/bin/rubymine"
 
 # MySQL Sandbox
 alias msql="mysql --user=root --password=msandbox --host=127.0.0.1 --port=5724"
@@ -221,17 +243,56 @@ alias bers="bundle exec rspec"
 
 # RecognizeApp
 # VPN
-alias recognize_app="sudo openvpn --config client.ovpn --auth-user-pass --auth-retry interact"
+alias recognize_vpn="sudo openvpn --config client.ovpn --auth-user-pass --auth-retry interact"
 
-# Smartkhata
-alias smartkhata="rake db:drop && rake db:create && rake db:migrate && rake db:seed"
+# AWS
+### aws_region
+alias aws_region="export AWS_REGION=us-west-2"
 
-# Recognize
+### Usage - aws_profile patagonia
+function aws_profile() {
+  export AWS_PROFILE=recognize-"$1"
+}
+
+### Usage - aws_sso_login patagonia
+function aws_sso_login() {
+  aws sso login --profile recognize-"$1"
+}
+
+### Usage - aws_console patagonia
+functionm aws_console() {
+  MEMORY_OVERRIDE=1024 bin/aws/shell "$1"
+}
+
+# --- Aggregated command ---
+# Usage: fire_aws_console patagonia
+fire_aws_console() {
+  local env_name="$1"
+
+  if [[ -z "$env_name" ]]; then
+    echo "Usage: fire_aws_console <env_name>"
+    return 1
+  fi
+
+  aws_region
+  aws_profile "$env_name"
+  aws_sso_login "$env_name"
+  aws_console "$env_name"
+}
+
+# ngrok
+alias ngrok4="ngrok http --host-header=recognizedev4.ngrok.io --subdomain=recognizedev4 50000 --basic-auth 'username:password'"
+
+# setup
 alias dev_recognize="RAILS_ENV=development bin/rake recognize:init"
 alias test_recognize="RAILS_ENV=test bin/rake recognize:init"
 alias planet_data="rake recognize:prep_planet"
 alias initech_data="rake recognize:prep_initech"
 alias office_data="rake recognize:prep_theoffice"
+
+# Overmind 
+alias local_server="overmind s -f Procfile-local.dev"
+alias ngrok_server="overmind s -f Procfile.dev -p 49900"
 
 # Multiple Server
 alias recognize_server="puma --config config/puma.rb --preload -b \"ssl://127.0.0.1:50000?key=$HOME/.ssl/server.key&cert=$HOME/.ssl/server.crt\""
@@ -247,11 +308,11 @@ export PATH="$PATH:$HOME/learnenough/ruby/shell/"
 export EDITOR="subl -w"
 
 # ASDF VM
-. $HOME/.asdf/asdf.sh
-. $HOME/.asdf/completions/asdf.bash
+# . $HOME/.asdf/asdf.sh
+# . $HOME/.asdf/completions/asdf.bash
 
 #eval $(thefuck --alias)
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+#[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # GoLang Path
 export GOROOT=/usr/local/go
@@ -307,3 +368,143 @@ alias fancy='/media/cdrrazan/dev1/Programs/Misc/eDEX-UI.Linux.x86_64.AppImage'
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 # export PATH="$PATH:$HOME/.rvm/bin"
+# export PATH="/usr/local/opt/openssl@1.1/bin:$PATH"
+export PATH="/opt/homebrew/opt/mysql@5.7/bin:$PATH"
+
+# Temp Aliases
+rvm use default &> /dev/null
+export PATH="/usr/local/opt/openssl/bin:$PATH"
+export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
+export PATH="/opt/homebrew/opt/mysql@8.0/bin:$PATH"
+
+# bun completions
+[ -s "/Users/cdrrazan/.bun/_bun" ] && source "/Users/cdrrazan/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
+export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
+export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+
+# Added by Antigravity
+export PATH="/Users/cdrrazan/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+# AI
+cr() {
+  claude --resume "$1"
+}
+
+# ── Hubaru release helpers ─────────────────────────────────────────────────
+# Open a develop -> main release PR with a title + body generated from the
+# commits develop is ahead by. Run from inside the repo.
+release-pr() {
+  git push origin develop || return 1
+  git fetch origin --quiet
+  local range="origin/main..develop"
+  local count
+  count=$(git rev-list --no-merges --count "$range")
+  if [ "$count" -eq 0 ]; then
+    echo "develop has nothing new over main — nothing to release."
+    return 1
+  fi
+
+  # Emit a "#### heading" + bulleted, SHA-prefixed commit list for one conventional
+  # type group, but only if it has commits. $2 is a type-alternation regex.
+  _rp_section() {
+    local items
+    items=$(git log --no-merges "$range" --pretty='%h %s' | grep -E " ($2)(\(|:)")
+    [ -n "$items" ] && printf '#### %s\n%s\n\n' "$1" "$(print -r -- "$items" | sed 's/^/- /')"
+  }
+
+  local title body
+  title="release/$(date +%Y%m%d) — ${count} commit(s) | Dev"
+  body=$(
+    printf '## 🎉 Release day | By @cdrrazan\n\n%s commit(s) develop → main. Merging deploy sthe fresh changes!.\n\n---\n\n' \
+      "$count"
+    _rp_section "🚀 Features"          "feat"
+    _rp_section "🐛 Fixes"             "fix"
+    _rp_section "🧹 Chores & CI"       "chore|ci|build"
+    _rp_section "♻️ Refactor & Style"  "refactor|style|perf"
+    _rp_section "📝 Docs & Tests"      "docs|test"
+    # Commits that don't follow a conventional type prefix.
+    local other
+    other=$(git log --no-merges "$range" --pretty='%h %s' \
+              | grep -vE " (feat|fix|chore|ci|build|refactor|style|perf|docs|test)(\(|:)")
+    [ -n "$other" ] && printf '#### 📦 Other\n%s\n' "$(print -r -- "$other" | sed 's/^/- /')"
+  )
+  unfunction _rp_section
+
+  gh pr create --base main --head develop --title "$title" --body "$body"
+}
+
+# After a release PR is merged, main moves ahead — fast-forward develop back up
+# so the next release PR shows only genuinely new work.
+sync-develop() {
+  git fetch origin --quiet || return 1
+  git checkout develop || return 1
+  if git merge --ff-only origin/main; then
+    git push origin develop
+  else
+    echo "Cannot fast-forward (squash merge or diverged). Resolve manually:"
+    echo "  git merge origin/main   # then: git push origin develop"
+    return 1
+  fi
+}
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
+
+# Added by Antigravity IDE
+export PATH="/Users/cdrrazan/.antigravity-ide/antigravity-ide/bin:$PATH"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/cdrrazan/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+
+# Generate a per-service email alias with a random 4-char suffix.
+# Usage:   mkalias <service> <domain>
+# Example: mkalias 1Password rajan.com  →  1password.k7m3@rajan.com (copied to clipboard)
+mkalias() {
+  if [[ $# -lt 2 ]]; then
+    echo "usage: mkalias <service> <domain>"
+    echo "   ex: mkalias 1Password rajan.com"
+    return 1
+  fi
+
+  local svc domain chars addr
+
+  svc=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9')
+
+  domain=$(printf '%s' "$2" | tr '[:upper:]' '[:lower:]')
+  domain=${domain#@}
+
+  if [[ -z $svc ]]; then
+    echo "error: service name is empty after cleanup"
+    return 1
+  fi
+
+  if [[ ! $domain =~ '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$' ]]; then
+    echo "error: '$2' doesn't look like a valid domain (ex: rajan.com)"
+    return 1
+  fi
+
+  chars=$(LC_ALL=C tr -dc 'abcdefghjkmnpqrstuvwxyz23456789' </dev/urandom | head -c 4)
+
+  addr="${svc}.${chars}@${domain}"
+  echo "$addr"
+
+  if (( $+commands[pbcopy] )); then
+    printf '%s' "$addr" | pbcopy
+  elif (( $+commands[wl-copy] )); then
+    printf '%s' "$addr" | wl-copy
+  elif (( $+commands[xclip] )); then
+    printf '%s' "$addr" | xclip -selection clipboard
+  fi
+}
