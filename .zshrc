@@ -1,3 +1,14 @@
+# ============================================================================
+# ~/.zshrc: Rajan Bhattarai's zsh configuration (https://github.com/cdrrazan/dotfiles)
+#
+# Platform: macOS with Homebrew. Framework: oh-my-zsh + spaceship prompt.
+# Install:  ln -s ~/dotfiles/.zshrc ~/.zshrc
+# Check:    zsh -n ~/.zshrc   (syntax only; CI runs the same check)
+#
+# Order matters: nvm -> oh-my-zsh (theme + plugins) -> PATH/tool setup ->
+# aliases and functions -> installer-managed blocks at the end.
+# ============================================================================
+
 #export NVM_DIR=~/.nvm
 #source $(brew --prefix nvm)/nvm.sh
 export NVM_DIR="$HOME/.nvm"
@@ -15,6 +26,8 @@ export NVM_DIR="$HOME/.nvm"
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-zsh is loaded.
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
+# spaceship lives in $ZSH_CUSTOM/themes/ (default $ZSH/custom/themes/);
+# oh-my-zsh sources it from there because of this setting.
 ZSH_THEME="spaceship"
 
 # Uncomment the following line to use case-sensitive completion.
@@ -85,6 +98,8 @@ source $ZSH/oh-my-zsh.sh
 # ssh
 # export SSH_KEY_PATH="~/.ssh/rsa_id"
 
+# Homebrew installs the openvpn binary into sbin, which is not on PATH by
+# default; recognize_vpn below needs it.
 export PATH=$(brew --prefix openvpn)/sbin:$PATH
 
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
@@ -96,6 +111,8 @@ export PATH=$(brew --prefix openvpn)/sbin:$PATH
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+# Build flags so older Rubies (and native gems) compile with Apple clang,
+# which treats implicit function declarations as errors.
 export RUBY_CFLAGS=-DUSE_FFI_CLOSURE_ALLOC
 export optflags="-Wno-error=implicit-function-declaration"
 
@@ -144,6 +161,7 @@ alias root="cd /"
 . ~/.z.sh
 
 # nodejs
+# Leftover from the Linux setup (node v9.1.0); skipped unless the file exists.
 [[ -f "$HOME/.nvm/versions/node/v9.1.0/lib/node_modules/electron-forge/node_modules/tabtab/.completions/electron-forge.zsh" ]] && . "$HOME/.nvm/versions/node/v9.1.0/lib/node_modules/electron-forge/node_modules/tabtab/.completions/electron-forge.zsh"
 
 # Shell History
@@ -154,6 +172,8 @@ if [[ $- == *i* ]] && command -v shellhistory-location &>/dev/null; then
 fi
 
 # Tweaks for `zsh-completions`
+# Note: compinit also runs in the grok and Docker blocks at the end of this
+# file. Each run rebuilds the completion system and adds startup time.
 if type brew &>/dev/null; then
   FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
 
@@ -239,6 +259,10 @@ alias bers="bundle exec rspec"
 alias recognize_vpn="sudo openvpn --config client.ovpn --auth-user-pass --auth-retry interact"
 
 # AWS
+# Helpers for the work AWS accounts. Profiles are named recognize-<env>,
+# e.g. `fire_aws_console patagonia` sets the region, selects the
+# recognize-patagonia profile, signs in via SSO and opens a console with
+# the project's bin/aws/shell (run it from that project's root).
 ### aws_region
 alias aws_region="export AWS_REGION=us-west-2"
 
@@ -313,6 +337,8 @@ export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 
 # MySQL Sandbox
+# Perl local::lib setup (written by `cpan`/local::lib) so Perl modules such as
+# MySQL Sandbox install into ~/perl5 instead of the system Perl.
 PATH="$HOME/perl5/bin${PATH:+:${PATH}}"; export PATH;
 PERL5LIB="$HOME/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;
 PERL_LOCAL_LIB_ROOT="$HOME/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
@@ -326,6 +352,8 @@ export PATH="$HOME/.yarn/bin:$PATH"
 # RVM into a shell session *as a function*
 
 # VIPS for Image Processing
+# Points at a libvips built from source into /usr/local (used by image
+# processing gems). PYTHONPATH still targets Python 2.7 from that build.
 export VIPSHOME=/usr/local
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$VIPSHOME/lib
 export PATH=$PATH:$VIPSHOME/bin
@@ -338,6 +366,7 @@ export PYTHONPATH=$VIPSHOME/lib/python2.7/site-packages
 # zulu init
 
 # xrandr function
+# X11-only (Linux, from the Dell/Ubuntu setup); these do nothing useful on macOS.
 alias monitor="xrandr --output HDMI-0 --scale 1.5x1.5"
 alias display-x="xrandr --dpi 120"
 alias brightness="xrandr --output eDP-1-1 --brightness 0.7"
@@ -354,8 +383,11 @@ alias rs="git checkout master && rvm use 2.3.1 && rails s"
 alias rr="git checkout rb-upgrade-version && rvm use 2.6.5 && rails s"
 alias process="rake db:drop && rake db:create && rake db:migrate && rake db:seed && rake demo:populate_client_accounts[demo] && rake fetch_companies['demo']"
 
+# HISTTIMEFORMAT is a bash variable and has no effect in zsh; use
+# `history -i` (or `fc -li`) to see timestamps in zsh.
 export HISTTIMEFORMAT="%d/%m/%y %T "
 
+# Linux-only path (eDEX-UI AppImage on an external drive).
 alias fancy='/media/cdrrazan/dev1/Programs/Misc/eDEX-UI.Linux.x86_64.AppImage'
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
@@ -364,6 +396,7 @@ alias fancy='/media/cdrrazan/dev1/Programs/Misc/eDEX-UI.Linux.x86_64.AppImage'
 export PATH="/opt/homebrew/opt/mysql@5.7/bin:$PATH"
 
 # Temp Aliases
+# Select RVM's default Ruby silently in every new shell.
 rvm use default &> /dev/null
 export PATH="/usr/local/opt/openssl/bin:$PATH"
 export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
@@ -385,6 +418,7 @@ export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # AI
+# Resume a Claude Code session by its ID: cr <session-id>
 cr() {
   claude --resume "$1"
 }
@@ -446,6 +480,8 @@ sync-develop() {
   fi
 }
 
+# Installer-managed blocks below: tools rewrite these lines on update, so
+# keep manual edits outside them.
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
