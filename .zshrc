@@ -153,9 +153,6 @@ if [[ $- == *i* ]] && command -v shellhistory-location &>/dev/null; then
     shellhistory enable
 fi
 
-# spaceship zsh theme
-source "/Users/cdrrazan/.oh-my-zsh/custom/themes/spaceship.zsh-theme"
-
 # Tweaks for `zsh-completions`
 if type brew &>/dev/null; then
   FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
