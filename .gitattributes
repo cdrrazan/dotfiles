@@ -1,0 +1,10 @@
+# Normalise line endings: these files are read by zsh, tmux and sh.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+
+# Third-party code bundled for convenience; keep it out of GitHub language stats.
+.tmux/plugins/**   linguist-vendored
+# oh-my-tmux (https://github.com/gpakosz/.tmux), copied verbatim.
+.tmux.conf         linguist-vendored
