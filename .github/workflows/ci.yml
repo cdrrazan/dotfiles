@@ -23,8 +23,25 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends zsh tmux
 
-      - name: Syntax-check .zshrc
-        run: zsh -n .zshrc
+      - name: Syntax-check zsh config
+        run: |
+          zsh -n .zshrc
+          for f in zsh/*.zsh; do zsh -n "$f"; done
+
+      # Load the real config in a throwaway HOME with oh-my-zsh, RVM, z and
+      # brew stubbed out, to catch runtime errors (e.g. a zsh/ file that fails
+      # to load) that a syntax check misses. Any stderr output fails the step.
+      - name: Load zsh config
+        run: |
+          export HOME="$(mktemp -d)"
+          mkdir -p "$HOME/.oh-my-zsh" "$HOME/.rvm/scripts"
+          : > "$HOME/.oh-my-zsh/oh-my-zsh.sh"
+          echo 'rvm() { :; }' > "$HOME/.rvm/scripts/rvm"
+          : > "$HOME/.z.sh"
+          ln -s "$PWD/.zshrc" "$HOME/.zshrc"
+          # whence fails the step if zsh/ was not found and nothing got defined.
+          zsh -f -c 'brew() { echo /opt/homebrew; }; source ~/.zshrc; whence md release-pr fire_aws_console mkalias > /dev/null' 2> zsh.err
+          if [ -s zsh.err ]; then cat zsh.err; exit 1; fi
 
       # oh-my-tmux's .tmux.conf re-reads ~/.tmux.conf, so load it from a throwaway
       # HOME. Each file is sourced explicitly: source-file exits non-zero on an
