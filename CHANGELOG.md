@@ -13,8 +13,9 @@ No versions have been tagged yet.
 - `.gitignore` (ignores tmux-resurrect snapshots), `.gitattributes` (LF
   normalisation, vendored paths) and `.editorconfig`.
 - `CODEOWNERS` and a pull request template.
-- CI workflow: `zsh -n` on `.zshrc`, tmux loads `.tmux.conf` and
-  `.tmux.conf.local`, syntax checks on the bundled plugin scripts.
+- CI workflow: `zsh -n` on `.zshrc` and each `zsh/*.zsh`, a stubbed load of the
+  zsh config, tmux loads `.tmux.conf` and `.tmux.conf.local`, syntax checks on the
+  bundled plugin scripts.
 - Dependabot for GitHub Actions.
 - Explanatory comments in `.zshrc`, `.tmux.conf.local` and the plugin block of
   `.tmux.conf`.
@@ -22,6 +23,9 @@ No versions have been tagged yet.
 ### Changed
 
 - `.zshrc` replaced with the current macOS (Homebrew) version.
+- `.zshrc` split into `zsh/00-nvm.zsh` … `zsh/80-linux-legacy.zsh`; `.zshrc` is now a
+  loader that follows its own symlink and sources them in order. Resulting shell state
+  (PATH, FPATH, exports, aliases, functions) is unchanged.
 - `.zshrc` paths use `$HOME` instead of `/Users/cdrrazan` and `/home/cdrrazan`.
   On macOS the Perl local::lib block now points at `~/perl5`.
 - README rewritten: requirements, install and symlink steps, alias and
