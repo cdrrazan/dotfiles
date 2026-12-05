@@ -7,7 +7,7 @@ export NVM_DIR="$HOME/.nvm"
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-  export ZSH=/Users/cdrrazan/.oh-my-zsh
+  export ZSH="$HOME/.oh-my-zsh"
 
 # Autocomplete - Place near the top of the file
 # source /Users/cdrrazan/.zsh_plugins/zsh-autocomplete
@@ -370,7 +370,7 @@ export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
 export PATH="/opt/homebrew/opt/mysql@8.0/bin:$PATH"
 
 # bun completions
-[ -s "/Users/cdrrazan/.bun/_bun" ] && source "/Users/cdrrazan/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -381,7 +381,7 @@ export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
 
 # Added by Antigravity
-export PATH="/Users/cdrrazan/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # AI
@@ -453,9 +453,9 @@ autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
 
 # Added by Antigravity IDE
-export PATH="/Users/cdrrazan/.antigravity-ide/antigravity-ide/bin:$PATH"
+export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/cdrrazan/.docker/completions $fpath)
+fpath=("$HOME/.docker/completions" $fpath)
 autoload -Uz compinit
 compinit
 # End of Docker CLI completions
