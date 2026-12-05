@@ -15,6 +15,7 @@ aliases from that setup remain, marked in the file.
 - [What's included](#whats-included)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [zsh layout](#zsh-layout)
 - [zsh: aliases and functions](#zsh-aliases-and-functions)
 - [tmux](#tmux)
 - [Checking changes](#checking-changes)
@@ -27,7 +28,8 @@ aliases from that setup remain, marked in the file.
 
 | File | Purpose |
 |---|---|
-| `.zshrc` | zsh startup file: oh-my-zsh, theme, PATH setup, aliases and helper functions |
+| `.zshrc` | Loader: finds the `zsh/` folder next to its real location and sources it |
+| `zsh/*.zsh` | The zsh configuration, split by topic and loaded in file-name order (see [zsh layout](#zsh-layout)) |
 | `.tmux.conf` | [oh-my-tmux](https://github.com/gpakosz/.tmux), unedited except for the plugin block at its end |
 | `.tmux.conf.local` | Personal overrides for oh-my-tmux (theme colours, status bar, behaviour) |
 | `.tmux/plugins/` | Bundled tmux plugins: tpm, tmux-resurrect, tmux-continuum |
@@ -75,7 +77,8 @@ bun, grok and the Docker CLI completions. Individual aliases also expect their o
    curl -o ~/.z.sh https://raw.githubusercontent.com/rupa/z/master/z.sh
    ```
 
-3. **Symlink the files into your home directory** (back up any existing ones first):
+3. **Symlink the files into your home directory** (back up any existing ones first).
+   Only `.zshrc` needs a link for zsh: it follows its own symlink to find `zsh/`.
 
    ```bash
    ln -s ~/dotfiles/.zshrc ~/.zshrc
@@ -98,6 +101,28 @@ bun, grok and the Docker CLI completions. Individual aliases also expect their o
 > Some aliases are specific to the author's work projects and machines (Recognize app,
 > AWS profiles `recognize-<env>`, ngrok subdomains, local MySQL Sandbox). Remove or adapt
 > them for your own use.
+
+## zsh layout
+
+`.zshrc` sources every `zsh/*.zsh` file in file-name order. The first four files change
+shell state, so their order matters. The rest only define aliases and functions.
+
+| File | Contents |
+|---|---|
+| `00-nvm.zsh` | nvm, loaded before oh-my-zsh |
+| `10-oh-my-zsh.zsh` | oh-my-zsh path, spaceship theme, options, plugins (`git`, `zsh-autosuggestions`) |
+| `20-environment.zsh` | PATH and toolchains (Homebrew, Ruby/RVM, Go, Perl, Java, Android, bun), z, completions. Later PATH entries take precedence. |
+| `30-installers.zsh` | Blocks added by the grok, Antigravity IDE and Docker Desktop installers |
+| `40-shell.zsh` | Shell shortcuts, `md`, `cr`, `mkalias` |
+| `50-git.zsh` | git aliases, `gitco`, `gitup`, `release-pr`, `sync-develop` |
+| `60-rails.zsh` | rspec, local Rails servers, Overmind, Heroku, `msql` |
+| `70-work.zsh` | Recognize: VPN, AWS helpers, ngrok, app setup, SSL servers |
+| `80-linux-legacy.zsh` | Linux-only leftovers from the Ubuntu setup |
+
+**Adding config:** put it in the matching file, or add a new `NN-name.zsh`; it's picked up
+automatically. Installers that append to `~/.zshrc` will write into the repo's `.zshrc`
+through the symlink, so move those lines into `30-installers.zsh`. To load the files from
+another folder, set `ZSH_CONFIG_DIR` before `.zshrc` runs.
 
 ## zsh: aliases and functions
 
@@ -194,11 +219,12 @@ tmux-continuum saves the session automatically every 15 minutes. Snapshots go to
 
 ## Checking changes
 
-CI (`.github/workflows/ci.yml`) runs these on every push and pull request. You can run
-them locally:
+CI (`.github/workflows/ci.yml`) runs these on every push and pull request. It also loads
+the zsh config in a stubbed home directory, and syntax-checks the bundled plugin scripts.
+You can run the checks locally:
 
 ```bash
-zsh -n .zshrc
+for f in .zshrc zsh/*.zsh; do zsh -n "$f"; done
 ```
 
 ```bash
@@ -209,7 +235,8 @@ tmux -f /dev/null new-session -d -s check && tmux source-file ~/.tmux.conf && tm
 
 ```
 .
-├── .zshrc               # zsh config (oh-my-zsh, aliases, functions)
+├── .zshrc               # Loader for zsh/
+├── zsh/                 # zsh config, one file per topic (00-nvm … 80-linux-legacy)
 ├── .tmux.conf           # oh-my-tmux (upstream) + plugin block
 ├── .tmux.conf.local     # Personal tmux overrides
 ├── .tmux/
