@@ -221,7 +221,7 @@ plugins=( ... git-extra-commands )
 # Custom Command
 # make dir and cd into it.
 function md() {
-	mkdir -p "$@" && $_;
+	mkdir -p "$@" && cd "$_";
 }
 
 # Custom Program
