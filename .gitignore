@@ -1,0 +1,14 @@
+# tmux-resurrect / tmux-continuum session snapshots: machine state, not config,
+# and they record working directories and commands.
+.tmux/resurrect/
+
+# Editor swap and backup files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# OS clutter
+.DS_Store
+Thumbs.db

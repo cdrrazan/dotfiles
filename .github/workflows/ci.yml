@@ -1,0 +1,69 @@
+# Checks that the dotfiles still parse and load on every push and pull request.
+# There is no test suite: the checks are zsh's own parser, a real tmux start
+# in an isolated HOME, and syntax checks on the bundled tmux plugin scripts.
+name: CI
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install zsh and tmux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsh tmux
+
+      - name: Syntax-check zsh config
+        run: |
+          zsh -n .zshrc
+          for f in zsh/*.zsh; do zsh -n "$f"; done
+
+      # Load the real config in a throwaway HOME with oh-my-zsh, RVM, z and
+      # brew stubbed out, to catch runtime errors (e.g. a zsh/ file that fails
+      # to load) that a syntax check misses. Any stderr output fails the step.
+      - name: Load zsh config
+        run: |
+          export HOME="$(mktemp -d)"
+          mkdir -p "$HOME/.oh-my-zsh" "$HOME/.rvm/scripts"
+          : > "$HOME/.oh-my-zsh/oh-my-zsh.sh"
+          echo 'rvm() { :; }' > "$HOME/.rvm/scripts/rvm"
+          : > "$HOME/.z.sh"
+          ln -s "$PWD/.zshrc" "$HOME/.zshrc"
+          # compinit is stubbed: its security audit (compaudit) aborts in a
+          # non-interactive shell when any fpath directory on the runner is
+          # group/world-writable, which says nothing about this config.
+          # whence fails the step if zsh/ was not found and nothing got defined.
+          zsh -f -c 'brew() { echo /opt/homebrew; }; compinit() { :; }; source ~/.zshrc; whence md release-pr fire_aws_console mkalias > /dev/null' 2> zsh.err
+          if [ -s zsh.err ]; then cat zsh.err; exit 1; fi
+
+      # oh-my-tmux's .tmux.conf re-reads ~/.tmux.conf, so load it from a throwaway
+      # HOME. Each file is sourced explicitly: source-file exits non-zero on an
+      # invalid command or option (a plain startup hides errors in the
+      # .tmux.conf.local include, which oh-my-tmux loads asynchronously).
+      - name: Load tmux config
+        run: |
+          export HOME="$(mktemp -d)"
+          cp -r .tmux .tmux.conf .tmux.conf.local "$HOME/"
+          tmux -f /dev/null new-session -d -s ci
+          tmux source-file "$HOME/.tmux.conf"
+          tmux source-file "$HOME/.tmux.conf.local"
+          tmux kill-server
+
+      # Vendored plugins are upstream code: syntax check only, no lint.
+      - name: Syntax-check bundled tmux plugin scripts
+        run: |
+          git ls-files '.tmux/plugins/*.sh' | while read -r f; do bash -n "$f"; done
+          for f in .tmux/plugins/tpm/tpm .tmux/plugins/tpm/bin/* .tmux/plugins/tpm/bindings/* \
+                   .tmux/plugins/tmux-resurrect/resurrect.tmux .tmux/plugins/tmux-continuum/continuum.tmux; do
+            bash -n "$f"
+          done
