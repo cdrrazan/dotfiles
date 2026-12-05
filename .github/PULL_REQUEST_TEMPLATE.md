@@ -11,7 +11,7 @@
 
 ## Checklist
 
-- [ ] `zsh -n .zshrc` passes
+- [ ] `zsh -n` passes on `.zshrc` and on each `zsh/*.zsh` file
 - [ ] tmux loads the config without errors
 - [ ] No secrets, tokens or machine-specific session files added
 - [ ] README updated if aliases, requirements or install steps changed
