@@ -39,8 +39,11 @@ jobs:
           echo 'rvm() { :; }' > "$HOME/.rvm/scripts/rvm"
           : > "$HOME/.z.sh"
           ln -s "$PWD/.zshrc" "$HOME/.zshrc"
+          # compinit is stubbed: its security audit (compaudit) aborts in a
+          # non-interactive shell when any fpath directory on the runner is
+          # group/world-writable, which says nothing about this config.
           # whence fails the step if zsh/ was not found and nothing got defined.
-          zsh -f -c 'brew() { echo /opt/homebrew; }; source ~/.zshrc; whence md release-pr fire_aws_console mkalias > /dev/null' 2> zsh.err
+          zsh -f -c 'brew() { echo /opt/homebrew; }; compinit() { :; }; source ~/.zshrc; whence md release-pr fire_aws_console mkalias > /dev/null' 2> zsh.err
           if [ -s zsh.err ]; then cat zsh.err; exit 1; fi
 
       # oh-my-tmux's .tmux.conf re-reads ~/.tmux.conf, so load it from a throwaway
