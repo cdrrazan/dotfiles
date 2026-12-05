@@ -206,9 +206,6 @@ alias gca='git log --author=cdrrazan'
 # custom git aliases
 alias gdf="git diff --dirstat=files,0 HEAD~1 | sed 's/^[ 0-9.]\+% //g'"
 
-# git-extra-commands
-plugins=( ... git-extra-commands )
-
 # oh-my-git
 # source /home/cdrrazan/.oh-my-git/prompt.sh
 
