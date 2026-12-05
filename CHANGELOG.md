@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+No versions have been tagged yet.
+
+## [Unreleased]
+
+### Added
+
+- `.gitignore` (ignores tmux-resurrect snapshots), `.gitattributes` (LF
+  normalisation, vendored paths) and `.editorconfig`.
+- `CODEOWNERS` and a pull request template.
+- CI workflow: `zsh -n` on `.zshrc`, tmux loads `.tmux.conf` and
+  `.tmux.conf.local`, syntax checks on the bundled plugin scripts.
+- Dependabot for GitHub Actions.
+- Explanatory comments in `.zshrc`, `.tmux.conf.local` and the plugin block of
+  `.tmux.conf`.
+
+### Changed
+
+- `.zshrc` replaced with the current macOS (Homebrew) version.
+- `.zshrc` paths use `$HOME` instead of `/Users/cdrrazan` and `/home/cdrrazan`.
+  On macOS the Perl local::lib block now points at `~/perl5`.
+- README rewritten: requirements, install and symlink steps, alias and
+  function reference, tmux keys, credits.
+
+### Fixed
+
+- `md` now changes into the new directory instead of trying to run it.
+- `aws_console` no longer also defines a stray `functionm` function.
+- `msql` connects with its full options again; the unquoted duplicate that
+  reduced it to plain `mysql` (and created junk aliases) is gone.
+- The spaceship theme is loaded once instead of twice.
+- Removed the shadowed `gca='git commit -a'` definition (`gca` stays
+  `git log --author=cdrrazan`) and the no-op `plugins=( ... git-extra-commands )`.
+
+### Removed
+
+- 409 committed tmux-resurrect session snapshots (still in git history).
+- Empty `.tmux/.tmux.conf`.
