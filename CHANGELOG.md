@@ -14,13 +14,20 @@ No versions have been tagged yet.
   normalisation, vendored paths) and `.editorconfig`.
 - `CODEOWNERS` and a pull request template.
 - CI workflow: `zsh -n` on `.zshrc` and each `zsh/*.zsh`, a stubbed load of the
-  zsh config, tmux loads `.tmux.conf` and `.tmux.conf.local`, syntax checks on the
-  bundled plugin scripts.
+  zsh config, tmux loads `tmux/tmux.conf` and `tmux/tmux.conf.local`, syntax checks
+  on the bundled plugin scripts.
 - Dependabot for GitHub Actions.
-- Explanatory comments in `.zshrc`, `.tmux.conf.local` and the plugin block of
-  `.tmux.conf`.
+- Explanatory comments in `.zshrc`, `tmux/tmux.conf.local` and the plugin block of
+  `tmux/tmux.conf`.
 
 ### Changed
+
+- **Breaking for existing installs:** tmux files moved into `tmux/`
+  (`tmux/tmux.conf`, `tmux/tmux.conf.local`, `tmux/plugins/`). `~/.tmux` is now a
+  real directory with only `~/.tmux/plugins` linked to the repo. Re-create the
+  symlinks after pulling (README > Installation > Upgrading from the old layout).
+- `compinit` runs once, in `zsh/35-completions.zsh`, after every fpath change,
+  instead of three extra times on each shell start.
 
 - `.zshrc` replaced with the current macOS (Homebrew) version.
 - `.zshrc` split into `zsh/00-nvm.zsh` … `zsh/80-linux-legacy.zsh`; `.zshrc` is now a
@@ -32,6 +39,8 @@ No versions have been tagged yet.
   function reference, tmux keys, credits.
 
 ### Fixed
+
+- Typo in the `release-pr` PR body ("deploy sthe" -> "deploys the").
 
 - `md` now changes into the new directory instead of trying to run it.
 - `aws_console` no longer also defines a stray `functionm` function.
