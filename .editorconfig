@@ -7,7 +7,7 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[{.zshrc,*.zsh,.tmux.conf.local,*.sh}]
+[{.zshrc,*.zsh,tmux/tmux.conf.local,*.sh}]
 indent_style = space
 indent_size = 2
 
@@ -19,7 +19,7 @@ indent_size = 2
 trim_trailing_whitespace = false
 
 # Vendored third-party files: don't impose our style on them.
-[{.tmux.conf,.tmux/plugins/**}]
+[{tmux/tmux.conf,tmux/plugins/**}]
 indent_style = unset
 indent_size = unset
 trim_trailing_whitespace = false

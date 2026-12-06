@@ -46,14 +46,18 @@ jobs:
           zsh -f -c 'brew() { echo /opt/homebrew; }; compinit() { :; }; source ~/.zshrc; whence md release-pr fire_aws_console mkalias > /dev/null' 2> zsh.err
           if [ -s zsh.err ]; then cat zsh.err; exit 1; fi
 
-      # oh-my-tmux's .tmux.conf re-reads ~/.tmux.conf, so load it from a throwaway
-      # HOME. Each file is sourced explicitly: source-file exits non-zero on an
-      # invalid command or option (a plain startup hides errors in the
-      # .tmux.conf.local include, which oh-my-tmux loads asynchronously).
+      # oh-my-tmux re-reads ~/.tmux.conf, so install the files where the README's
+      # symlinks put them, in a throwaway HOME. Each file is sourced explicitly:
+      # source-file exits non-zero on an invalid command or option (a plain
+      # startup hides errors in the ~/.tmux.conf.local include, which oh-my-tmux
+      # loads asynchronously).
       - name: Load tmux config
         run: |
           export HOME="$(mktemp -d)"
-          cp -r .tmux .tmux.conf .tmux.conf.local "$HOME/"
+          cp tmux/tmux.conf "$HOME/.tmux.conf"
+          cp tmux/tmux.conf.local "$HOME/.tmux.conf.local"
+          mkdir -p "$HOME/.tmux"
+          cp -r tmux/plugins "$HOME/.tmux/plugins"
           tmux -f /dev/null new-session -d -s ci
           tmux source-file "$HOME/.tmux.conf"
           tmux source-file "$HOME/.tmux.conf.local"
@@ -62,8 +66,8 @@ jobs:
       # Vendored plugins are upstream code: syntax check only, no lint.
       - name: Syntax-check bundled tmux plugin scripts
         run: |
-          git ls-files '.tmux/plugins/*.sh' | while read -r f; do bash -n "$f"; done
-          for f in .tmux/plugins/tpm/tpm .tmux/plugins/tpm/bin/* .tmux/plugins/tpm/bindings/* \
-                   .tmux/plugins/tmux-resurrect/resurrect.tmux .tmux/plugins/tmux-continuum/continuum.tmux; do
+          git ls-files 'tmux/plugins/*.sh' | while read -r f; do bash -n "$f"; done
+          for f in tmux/plugins/tpm/tpm tmux/plugins/tpm/bin/* tmux/plugins/tpm/bindings/* \
+                   tmux/plugins/tmux-resurrect/resurrect.tmux tmux/plugins/tmux-continuum/continuum.tmux; do
             bash -n "$f"
           done

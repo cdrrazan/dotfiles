@@ -5,6 +5,6 @@
 *.png binary
 
 # Third-party code bundled for convenience; keep it out of GitHub language stats.
-.tmux/plugins/**   linguist-vendored
+tmux/plugins/**   linguist-vendored
 # oh-my-tmux (https://github.com/gpakosz/.tmux), copied verbatim.
-.tmux.conf         linguist-vendored
+tmux/tmux.conf    linguist-vendored

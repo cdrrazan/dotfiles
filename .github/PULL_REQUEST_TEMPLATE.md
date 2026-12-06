@@ -5,7 +5,7 @@
 ## Type of change
 
 - [ ] zsh (`.zshrc`)
-- [ ] tmux (`.tmux.conf.local`, plugins)
+- [ ] tmux (`tmux/tmux.conf.local`, plugins)
 - [ ] Documentation only
 - [ ] Repository housekeeping
 

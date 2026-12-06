@@ -1,6 +1,8 @@
 # tmux-resurrect / tmux-continuum session snapshots: machine state, not config,
-# and they record working directories and commands.
-.tmux/resurrect/
+# and they record working directories and commands. They are written to
+# ~/.tmux/resurrect/, outside the repo (only ~/.tmux/plugins links to
+# tmux/plugins/). Ignore a leftover .tmux/ from the old layout just in case.
+/.tmux/
 
 # Editor swap and backup files
 *.swp

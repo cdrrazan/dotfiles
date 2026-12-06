@@ -30,9 +30,9 @@ aliases from that setup remain, marked in the file.
 |---|---|
 | `.zshrc` | Loader: finds the `zsh/` folder next to its real location and sources it |
 | `zsh/*.zsh` | The zsh configuration, split by topic and loaded in file-name order (see [zsh layout](#zsh-layout)) |
-| `.tmux.conf` | [oh-my-tmux](https://github.com/gpakosz/.tmux), unedited except for the plugin block at its end |
-| `.tmux.conf.local` | Personal overrides for oh-my-tmux (theme colours, status bar, behaviour) |
-| `.tmux/plugins/` | Bundled tmux plugins: tpm, tmux-resurrect, tmux-continuum |
+| `tmux/tmux.conf` | [oh-my-tmux](https://github.com/gpakosz/.tmux), unedited except for the plugin block at its end. Linked as `~/.tmux.conf`. |
+| `tmux/tmux.conf.local` | Personal overrides for oh-my-tmux (theme colours, status bar, behaviour). Linked as `~/.tmux.conf.local`. |
+| `tmux/plugins/` | Bundled tmux plugins: tpm, tmux-resurrect, tmux-continuum. Linked as `~/.tmux/plugins`. |
 
 ## Requirements
 
@@ -85,16 +85,41 @@ bun, grok and the Docker CLI completions. Individual aliases also expect their o
    ```
 
    ```bash
-   ln -s ~/dotfiles/.tmux.conf ~/.tmux.conf
+   ln -s ~/dotfiles/tmux/tmux.conf ~/.tmux.conf
    ```
 
    ```bash
-   ln -s ~/dotfiles/.tmux.conf.local ~/.tmux.conf.local
+   ln -s ~/dotfiles/tmux/tmux.conf.local ~/.tmux.conf.local
    ```
 
    ```bash
-   ln -s ~/dotfiles/.tmux ~/.tmux
+   mkdir -p ~/.tmux && ln -s ~/dotfiles/tmux/plugins ~/.tmux/plugins
    ```
+
+   `~/.tmux` itself stays a normal directory, so tmux-resurrect's session snapshots
+   (`~/.tmux/resurrect/`) never land in the repo.
+
+   <details>
+   <summary><strong>Upgrading from the old layout</strong> (files at the repo root, <code>~/.tmux</code> linked to the repo)</summary>
+
+   After pulling, the old links point at files that no longer exist. Re-create them:
+
+   ```bash
+   ln -sfn ~/dotfiles/tmux/tmux.conf ~/.tmux.conf
+   ```
+
+   ```bash
+   ln -sfn ~/dotfiles/tmux/tmux.conf.local ~/.tmux.conf.local
+   ```
+
+   ```bash
+   rm ~/.tmux && mkdir ~/.tmux && ln -s ~/dotfiles/tmux/plugins ~/.tmux/plugins
+   ```
+
+   The last command only works if `~/.tmux` is a symlink (the old layout). `rm` refuses
+   if it's a real directory. Then reload tmux with `prefix r`.
+
+   </details>
 
 4. **Open a new terminal**, or run `exec zsh`.
 
@@ -205,7 +230,7 @@ come from the Ubuntu setup and don't work on macOS.
 ## tmux
 
 The setup is [oh-my-tmux](https://github.com/gpakosz/.tmux). Change things in
-`.tmux.conf.local`, not in `.tmux.conf`.
+`tmux/tmux.conf.local`, not in `tmux/tmux.conf`.
 
 | Keys | Action |
 |---|---|
@@ -216,7 +241,7 @@ The setup is [oh-my-tmux](https://github.com/gpakosz/.tmux). Change things in
 | `prefix I` / `prefix U` | Install / update plugins (tpm) |
 
 tmux-continuum saves the session automatically every 15 minutes. Snapshots go to
-`~/.tmux/resurrect/`, which is git-ignored, so session data stays out of the repo.
+`~/.tmux/resurrect/`, outside the repo, so session data never ends up in git.
 
 ## Checking changes
 
@@ -238,10 +263,10 @@ tmux -f /dev/null new-session -d -s check && tmux source-file ~/.tmux.conf && tm
 .
 ├── .zshrc               # Loader for zsh/
 ├── zsh/                 # zsh config, one file per topic (00-nvm … 80-linux-legacy)
-├── .tmux.conf           # oh-my-tmux (upstream) + plugin block
-├── .tmux.conf.local     # Personal tmux overrides
-├── .tmux/
-│   └── plugins/         # tpm, tmux-resurrect, tmux-continuum (MIT, vendored)
+├── tmux/
+│   ├── tmux.conf        # oh-my-tmux (upstream) + plugin block   -> ~/.tmux.conf
+│   ├── tmux.conf.local  # Personal tmux overrides                -> ~/.tmux.conf.local
+│   └── plugins/         # tpm, resurrect, continuum (MIT)        -> ~/.tmux/plugins
 ├── .github/             # CI, Dependabot, PR template, CODEOWNERS
 ├── CHANGELOG.md
 └── LICENSE              # Apache-2.0
@@ -251,10 +276,10 @@ tmux -f /dev/null new-session -d -s check && tmux source-file ~/.tmux.conf && tm
 
 | Path | Author | License |
 |---|---|---|
-| `.tmux.conf` (and the header of `.tmux.conf.local`) | [Gregory Pakosz, oh-my-tmux](https://github.com/gpakosz/.tmux) | WTFPL v2 / MIT |
-| `.tmux/plugins/tpm` | [Bruno Sutic](https://github.com/tmux-plugins/tpm) | MIT |
-| `.tmux/plugins/tmux-resurrect` | [Bruno Sutic](https://github.com/tmux-plugins/tmux-resurrect) | MIT |
-| `.tmux/plugins/tmux-continuum` | [Bruno Sutic](https://github.com/tmux-plugins/tmux-continuum) | MIT |
+| `tmux/tmux.conf` (and the header of `tmux/tmux.conf.local`) | [Gregory Pakosz, oh-my-tmux](https://github.com/gpakosz/.tmux) | WTFPL v2 / MIT |
+| `tmux/plugins/tpm` | [Bruno Sutic](https://github.com/tmux-plugins/tpm) | MIT |
+| `tmux/plugins/tmux-resurrect` | [Bruno Sutic](https://github.com/tmux-plugins/tmux-resurrect) | MIT |
+| `tmux/plugins/tmux-continuum` | [Bruno Sutic](https://github.com/tmux-plugins/tmux-continuum) | MIT |
 
 The i3 window manager config lives in a separate repo: [cdrrazan/i3](https://github.com/cdrrazan/i3).
 

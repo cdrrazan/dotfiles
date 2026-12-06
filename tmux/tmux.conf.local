@@ -4,8 +4,9 @@
 #         Copyright 2012— Gregory Pakosz (@gpakosz).
 #
 # Rajan Bhattarai's overrides for oh-my-tmux (https://github.com/cdrrazan/dotfiles).
-# ~/.tmux.conf (upstream, unedited apart from the plugin block at its end)
-# sources this file; put every personal tweak here instead of in .tmux.conf.
+# Repo file: tmux/tmux.conf.local, linked as ~/.tmux.conf.local.
+# ~/.tmux.conf (tmux/tmux.conf: upstream, unedited apart from the plugin block
+# at its end) sources this file; put every personal tweak here instead.
 # Reload after editing: <prefix> r   (prefixes: C-b and C-a)
 # Below: the stock blue/yellow/pink theme with a session + uptime status-left
 # and battery, time, user and host on the right; OS clipboard copy is off.
