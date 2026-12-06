@@ -58,7 +58,7 @@ release-pr() {
   local title body
   title="release/$(date +%Y%m%d) — ${count} commit(s) | Dev"
   body=$(
-    printf '## 🎉 Release day | By @cdrrazan\n\n%s commit(s) develop → main. Merging deploy sthe fresh changes!.\n\n---\n\n' \
+    printf '## 🎉 Release day | By @cdrrazan\n\n%s commit(s) develop → main. Merging deploys the fresh changes!\n\n---\n\n' \
       "$count"
     _rp_section "🚀 Features"          "feat"
     _rp_section "🐛 Fixes"             "fix"
