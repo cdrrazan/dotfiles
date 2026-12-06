@@ -3,7 +3,8 @@
 #
 # Platform: macOS with Homebrew. Framework: oh-my-zsh + spaceship prompt.
 # Install:  ln -s ~/dotfiles/.zshrc ~/.zshrc
-# Check:    zsh -n ~/.zshrc ~/dotfiles/zsh/*.zsh   (CI runs the same check)
+# Check:    for f in ~/.zshrc ~/dotfiles/zsh/*.zsh; do zsh -n "$f"; done
+#           (zsh -n only checks its first argument; CI runs the same loop)
 #
 # This file is only a loader. The configuration lives in zsh/*.zsh next to the
 # real (symlink-resolved) location of this file, and is sourced in file-name
