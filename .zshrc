@@ -8,7 +8,8 @@
 # This file is only a loader. The configuration lives in zsh/*.zsh next to the
 # real (symlink-resolved) location of this file, and is sourced in file-name
 # order:
-#   00-nvm  10-oh-my-zsh  20-environment  30-installers  (order matters)
+#   00-nvm  10-oh-my-zsh  20-environment  30-installers  35-completions
+#   (order matters)
 #   40-shell  50-git  60-rails  70-work  80-linux-legacy  (aliases/functions)
 # Set ZSH_CONFIG_DIR before this runs to load the files from somewhere else.
 # ============================================================================

@@ -2,7 +2,7 @@
 #
 # Keep the order of this file: PATH entries added later take precedence, RVM
 # must be loaded before `rvm use default`, and FPATH changes must come before
-# compinit.
+# compinit (which runs once, in 35-completions.zsh).
 
 # Homebrew installs the openvpn binary into sbin, which is not on PATH by
 # default; recognize_vpn below needs it.
@@ -44,13 +44,10 @@ if [[ $- == *i* ]] && command -v shellhistory-location &>/dev/null; then
 fi
 
 # Tweaks for `zsh-completions`
-# Note: compinit also runs in the grok and Docker blocks at the end of this
-# file. Each run rebuilds the completion system and adds startup time.
+# Only extends FPATH; compinit runs once after every fpath change, in
+# 35-completions.zsh.
 if type brew &>/dev/null; then
   FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
-
-  autoload -Uz compinit
-  compinit
 fi
 
 # theFUCK
