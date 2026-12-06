@@ -104,7 +104,7 @@ bun, grok and the Docker CLI completions. Individual aliases also expect their o
 
 ## zsh layout
 
-`.zshrc` sources every `zsh/*.zsh` file in file-name order. The first four files change
+`.zshrc` sources every `zsh/*.zsh` file in file-name order. The first five files change
 shell state, so their order matters. The rest only define aliases and functions.
 
 | File | Contents |
@@ -113,6 +113,7 @@ shell state, so their order matters. The rest only define aliases and functions.
 | `10-oh-my-zsh.zsh` | oh-my-zsh path, spaceship theme, options, plugins (`git`, `zsh-autosuggestions`) |
 | `20-environment.zsh` | PATH and toolchains (Homebrew, Ruby/RVM, Go, Perl, Java, Android, bun), z, completions. Later PATH entries take precedence. |
 | `30-installers.zsh` | Blocks added by the grok, Antigravity IDE and Docker Desktop installers |
+| `35-completions.zsh` | Runs `compinit` once, after every completion path (`fpath`) change |
 | `40-shell.zsh` | Shell shortcuts, `md`, `cr`, `mkalias` |
 | `50-git.zsh` | git aliases, `gitco`, `gitup`, `release-pr`, `sync-develop` |
 | `60-rails.zsh` | rspec, local Rails servers, Overmind, Heroku, `msql` |
