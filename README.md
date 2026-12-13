@@ -20,6 +20,7 @@ aliases from that setup remain, marked in the file.
 - [tmux](#tmux)
 - [Checking changes](#checking-changes)
 - [Project structure](#project-structure)
+- [Contributing](#contributing)
 - [Credits and third-party code](#credits-and-third-party-code)
 - [License](#license)
 - [Author](#author)
@@ -269,8 +270,15 @@ tmux -f /dev/null new-session -d -s check && tmux source-file ~/.tmux.conf && tm
 │   └── plugins/         # tpm, resurrect, continuum (MIT)        -> ~/.tmux/plugins
 ├── .github/             # CI, Dependabot, PR template, CODEOWNERS
 ├── CHANGELOG.md
+├── CLAUDE.md            # Instructions for Claude Code
+├── CONTRIBUTING.md
 └── LICENSE              # Apache-2.0
 ```
+
+## Contributing
+
+Fixes and suggestions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for where each
+kind of change goes, the checks to run and the commit style.
 
 ## Credits and third-party code
 
