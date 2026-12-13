@@ -14,3 +14,6 @@
 # OS clutter
 .DS_Store
 Thumbs.db
+
+# Personal, uncommitted Claude Code overrides (see CLAUDE.md)
+CLAUDE.local.md
