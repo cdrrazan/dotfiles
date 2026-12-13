@@ -13,6 +13,7 @@ No versions have been tagged yet.
 - `.gitignore` (ignores tmux-resurrect snapshots), `.gitattributes` (LF
   normalisation, vendored paths) and `.editorconfig`.
 - `CODEOWNERS` and a pull request template.
+- `CONTRIBUTING.md` and `CLAUDE.md`; `CLAUDE.local.md` is gitignored.
 - CI workflow: `zsh -n` on `.zshrc` and each `zsh/*.zsh`, a stubbed load of the
   zsh config, tmux loads `tmux/tmux.conf` and `tmux/tmux.conf.local`, syntax checks
   on the bundled plugin scripts.
@@ -28,7 +29,6 @@ No versions have been tagged yet.
   symlinks after pulling (README > Installation > Upgrading from the old layout).
 - `compinit` runs once, in `zsh/35-completions.zsh`, after every fpath change,
   instead of three extra times on each shell start.
-
 - `.zshrc` replaced with the current macOS (Homebrew) version.
 - `.zshrc` split into `zsh/00-nvm.zsh` … `zsh/80-linux-legacy.zsh`; `.zshrc` is now a
   loader that follows its own symlink and sources them in order. Resulting shell state
@@ -41,7 +41,6 @@ No versions have been tagged yet.
 ### Fixed
 
 - Typo in the `release-pr` PR body ("deploy sthe" -> "deploys the").
-
 - `md` now changes into the new directory instead of trying to run it.
 - `aws_console` no longer also defines a stray `functionm` function.
 - `msql` connects with its full options again; the unquoted duplicate that
